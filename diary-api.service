@@ -1,0 +1,19 @@
+[Unit]
+Description=Diary API (FastAPI + PostgreSQL)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=diary
+Group=diary
+WorkingDirectory=/opt/diary-api
+EnvironmentFile=/opt/diary-api/.env
+ExecStart=/opt/diary-api/.venv/bin/uvicorn app.main:app --host ${HOST} --port ${PORT}
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
